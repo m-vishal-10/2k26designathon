@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #070b16;
+  --color-surface: #0c1222;
+  --color-surface-2: #111a2e;
+  --color-surface-3: #17223b;
+  --color-line: #1d2a45;
+  --color-line-strong: #2a3a5c;
+  --color-fg: #e6ebf5;
+  --color-fg-muted: #93a1bd;
+  --color-fg-subtle: #5f6e8c;
+
+  --color-ok: #10b981;
+  --color-ok-soft: #0b3b2e;
+  --color-warn: #f59e0b;
+  --color-warn-soft: #3d2c0a;
+  --color-bad: #ef4444;
+  --color-bad-soft: #3f1418;
+  --color-info: #3b82f6;
+  --color-info-soft: #0f2547;
+  --color-violet: #8b5cf6;
+
+  --radius-xl: 14px;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(59, 130, 246, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(16, 185, 129, 0.06), transparent 60%);
+    background-attachment: fixed;
+    font-feature-settings: "cv11", "ss01", "tnum";
+  }
+  ::selection { background: rgba(59, 130, 246, 0.35); }
+  * { border-color: var(--color-line); }
+  :focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; border-radius: 6px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #1d2a45; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-xl border border-line bg-surface/80 backdrop-blur-sm;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+  .label-xs { @apply text-[11px] font-medium uppercase tracking-[0.08em] text-fg-subtle; }
+  .num { font-variant-numeric: tabular-nums; }
+}

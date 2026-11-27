@@ -1,0 +1,207 @@
+{
+  "available": true,
+  "disclaimer": "Metrics are computed on SENTINEL's synthetic evaluation dataset with planted ground-truth labels. They describe behaviour on synthetic data only and are not estimates of real-world performance.",
+  "dataset": "synthetic",
+  "labelled_sessions": 204,
+  "genuine": 125,
+  "fraud": 79,
+  "positive_definition": "Automated decision is live verification, human review or rejection candidate, or the session was retroactively escalated by link analysis",
+  "retroactive_escalations": 6,
+  "confusion_matrix": {
+    "tp": 77,
+    "fp": 2,
+    "tn": 123,
+    "fn": 2
+  },
+  "accuracy": 0.9804,
+  "precision": 0.9747,
+  "recall": 0.9747,
+  "f1": 0.9747,
+  "false_positive_rate": 0.016,
+  "false_negative_rate": 0.0253,
+  "false_rejection_rate": 0.0,
+  "genuine_auto_approval_rate": 0.92,
+  "genuine_friction_rate": 0.08,
+  "by_fraud_type": [
+    {
+      "type": "document_reuse",
+      "total": 5,
+      "flagged": 5,
+      "recall": 1.0,
+      "decisions": {
+        "human_review": 5
+      }
+    },
+    {
+      "type": "document_tampering",
+      "total": 19,
+      "flagged": 19,
+      "recall": 1.0,
+      "decisions": {
+        "human_review": 18,
+        "reject": 1
+      }
+    },
+    {
+      "type": "face_mismatch",
+      "total": 10,
+      "flagged": 10,
+      "recall": 1.0,
+      "decisions": {
+        "human_review": 9,
+        "live_verification": 1
+      }
+    },
+    {
+      "type": "face_swap",
+      "total": 8,
+      "flagged": 6,
+      "recall": 0.75,
+      "decisions": {
+        "approve": 2,
+        "live_verification": 5,
+        "human_review": 1
+      }
+    },
+    {
+      "type": "fraud_ring",
+      "total": 22,
+      "flagged": 22,
+      "recall": 1.0,
+      "decisions": {
+        "approve": 6,
+        "human_review": 14,
+        "live_verification": 2
+      }
+    },
+    {
+      "type": "replay_attack",
+      "total": 15,
+      "flagged": 15,
+      "recall": 1.0,
+      "decisions": {
+        "live_verification": 15
+      }
+    }
+  ],
+  "decision_matrix": {
+    "genuine": {
+      "approve": 110,
+      "live_verification": 1
+    },
+    "face_mismatch": {
+      "human_review": 9,
+      "live_verification": 1
+    },
+    "replay_attack": {
+      "live_verification": 15
+    },
+    "genuine_low_quality": {
+      "recapture": 8
+    },
+    "document_tampering": {
+      "human_review": 18,
+      "reject": 1
+    },
+    "face_swap": {
+      "approve": 2,
+      "live_verification": 5,
+      "human_review": 1
+    },
+    "genuine_household": {
+      "approve": 5,
+      "live_verification": 1
+    },
+    "document_reuse": {
+      "human_review": 5
+    },
+    "fraud_ring": {
+      "approve": 6,
+      "human_review": 14,
+      "live_verification": 2
+    }
+  },
+  "agents": [
+    {
+      "agent": "liveness_agent",
+      "label": "Liveness & deepfake",
+      "target_fraud_types": [
+        "face_swap",
+        "replay_attack"
+      ],
+      "runs": 204,
+      "available_rate": 1.0,
+      "skipped": 0,
+      "avg_time_ms": 113.9,
+      "roc_auc": 0.953,
+      "precision_at_50": 0.95,
+      "recall_at_50": 0.8261,
+      "false_positive_rate_at_50": 0.008
+    },
+    {
+      "agent": "document_agent",
+      "label": "Document forensics",
+      "target_fraud_types": [
+        "document_tampering"
+      ],
+      "runs": 204,
+      "available_rate": 1.0,
+      "skipped": 0,
+      "avg_time_ms": 1194.1,
+      "roc_auc": 1.0,
+      "precision_at_50": 1.0,
+      "recall_at_50": 1.0,
+      "false_positive_rate_at_50": 0.0
+    },
+    {
+      "agent": "identity_agent",
+      "label": "Identity cross-check",
+      "target_fraud_types": [
+        "document_tampering",
+        "face_mismatch",
+        "face_swap"
+      ],
+      "runs": 204,
+      "available_rate": 1.0,
+      "skipped": 0,
+      "avg_time_ms": 26.9,
+      "roc_auc": 0.839,
+      "precision_at_50": 0.8462,
+      "recall_at_50": 0.5946,
+      "false_positive_rate_at_50": 0.032
+    },
+    {
+      "agent": "device_agent",
+      "label": "Device & velocity",
+      "target_fraud_types": [
+        "document_reuse",
+        "fraud_ring"
+      ],
+      "runs": 204,
+      "available_rate": 1.0,
+      "skipped": 0,
+      "avg_time_ms": 10.7,
+      "roc_auc": 0.926,
+      "precision_at_50": 1.0,
+      "recall_at_50": 0.7778,
+      "false_positive_rate_at_50": 0.0
+    },
+    {
+      "agent": "graph_agent",
+      "label": "Identity graph",
+      "target_fraud_types": [
+        "document_reuse",
+        "fraud_ring"
+      ],
+      "runs": 204,
+      "available_rate": 0.3137,
+      "skipped": 140,
+      "avg_time_ms": 4.3,
+      "roc_auc": 0.812,
+      "precision_at_50": 1.0,
+      "recall_at_50": 0.4815,
+      "false_positive_rate_at_50": 0.0
+    }
+  ],
+  "generated_at": "2026-11-27T13:50:35.705498+00:00"
+}

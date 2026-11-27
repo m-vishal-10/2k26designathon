@@ -1,0 +1,5 @@
+# Optional: tooling to export a Hugging Face deepfake classifier to ONNX for SENTINEL_DEEPFAKE_MODEL.
+# Not required to run SENTINEL; the liveness agent reports the classifier as unavailable without it.
+torch
+transformers
+onnx

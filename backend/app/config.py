@@ -66,6 +66,7 @@ class Settings:
     max_image_mb: float
     max_video_mb: float
     cors_origins: list[str]
+    cors_origin_regex: str | None
     risk_weights: dict[str, float]
     retention_days: int
     challenge_ttl_seconds: int
@@ -126,6 +127,7 @@ def get_settings() -> Settings:
         max_video_mb=float(_env("SENTINEL_MAX_VIDEO_MB", "40")),
         cors_origins=[o.strip() for o in _env(
             "SENTINEL_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()],
+        cors_origin_regex=_env("SENTINEL_CORS_ORIGIN_REGEX", "") or None,
         risk_weights=_parse_weights(_env("SENTINEL_RISK_WEIGHTS", "")),
         retention_days=int(_env("SENTINEL_RETENTION_DAYS", "30")),
         challenge_ttl_seconds=int(_env("SENTINEL_CHALLENGE_TTL_SECONDS", "180")),

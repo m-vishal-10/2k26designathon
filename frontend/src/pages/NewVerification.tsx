@@ -18,7 +18,7 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { api } from "@/services/api";
+import { api, apiUrl } from "@/services/api";
 import { useApi, usePolling } from "@/hooks/useApi";
 import { Badge, Button, Card, CardBody, CardHeader, ErrorBanner, Field, Input, Select } from "@/components/ui";
 import { AgentProgressList, DecisionBadge, RiskGauge } from "@/components/sentinel";
@@ -106,7 +106,9 @@ export default function NewVerification() {
     try {
       const fetchFile = async (url: string | undefined, name: string, type: string) => {
         if (!url) return null;
-        const blob = await (await fetch(url)).blob();
+        const res = await fetch(apiUrl(url));
+        if (!res.ok) throw new Error(`Could not load demo file ${name}`);
+        const blob = await res.blob();
         return new File([blob], name, { type: blob.type || type });
       };
       const [doc, selfie, video] = await Promise.all([

@@ -13,6 +13,13 @@ import type {
 
 const TOKEN_KEY = "sentinel.token";
 
+/** Backend origin. Empty in local dev (Vite proxies /api); set VITE_API_BASE for split deployments. */
+export const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) ?? "").replace(/\/+$/, "");
+
+export function apiUrl(path: string) {
+  return path.startsWith("/api") ? `${API_BASE}${path}` : path;
+}
+
 export function getToken(): string | null {
   try {
     return localStorage.getItem(TOKEN_KEY);
@@ -47,9 +54,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body && !(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
   let res: Response;
   try {
-    res = await fetch(path, { ...init, headers });
+    res = await fetch(apiUrl(path), { ...init, headers });
   } catch {
-    throw new ApiError(0, "Cannot reach the SENTINEL API. Is the backend running on port 8000?");
+    throw new ApiError(0, `Cannot reach the SENTINEL API${API_BASE ? ` at ${API_BASE}` : " (is the backend running on port 8000?)"}. It may still be starting up.`);
   }
   if (!res.ok) {
     let body: { error?: string; detail?: unknown } = {};

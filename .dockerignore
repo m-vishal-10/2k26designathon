@@ -1,0 +1,14 @@
+.git
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+frontend
+docs
+backend/.env
+backend/.venv
+backend/data/sentinel.db*
+backend/data/uploads
+backend/data/generated
+backend/data/synthetic
+backend/data/demo
+backend/data/models

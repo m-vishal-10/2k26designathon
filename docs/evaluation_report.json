@@ -38,8 +38,8 @@
       "flagged": 19,
       "recall": 1.0,
       "decisions": {
-        "human_review": 18,
-        "reject": 1
+        "human_review": 17,
+        "reject": 2
       }
     },
     {
@@ -100,8 +100,8 @@
       "recapture": 8
     },
     "document_tampering": {
-      "human_review": 18,
-      "reject": 1
+      "human_review": 17,
+      "reject": 2
     },
     "face_swap": {
       "approve": 2,
@@ -132,7 +132,7 @@
       "runs": 204,
       "available_rate": 1.0,
       "skipped": 0,
-      "avg_time_ms": 113.9,
+      "avg_time_ms": 212.8,
       "roc_auc": 0.953,
       "precision_at_50": 0.95,
       "recall_at_50": 0.8261,
@@ -147,7 +147,7 @@
       "runs": 204,
       "available_rate": 1.0,
       "skipped": 0,
-      "avg_time_ms": 1194.1,
+      "avg_time_ms": 1670.5,
       "roc_auc": 1.0,
       "precision_at_50": 1.0,
       "recall_at_50": 1.0,
@@ -164,11 +164,11 @@
       "runs": 204,
       "available_rate": 1.0,
       "skipped": 0,
-      "avg_time_ms": 26.9,
-      "roc_auc": 0.839,
-      "precision_at_50": 0.8462,
-      "recall_at_50": 0.5946,
-      "false_positive_rate_at_50": 0.032
+      "avg_time_ms": 45.3,
+      "roc_auc": 0.852,
+      "precision_at_50": 0.75,
+      "recall_at_50": 0.6486,
+      "false_positive_rate_at_50": 0.064
     },
     {
       "agent": "device_agent",
@@ -180,7 +180,7 @@
       "runs": 204,
       "available_rate": 1.0,
       "skipped": 0,
-      "avg_time_ms": 10.7,
+      "avg_time_ms": 19.3,
       "roc_auc": 0.926,
       "precision_at_50": 1.0,
       "recall_at_50": 0.7778,
@@ -194,14 +194,14 @@
         "fraud_ring"
       ],
       "runs": 204,
-      "available_rate": 0.3137,
-      "skipped": 140,
-      "avg_time_ms": 4.3,
+      "available_rate": 0.3382,
+      "skipped": 135,
+      "avg_time_ms": 8.7,
       "roc_auc": 0.812,
       "precision_at_50": 1.0,
       "recall_at_50": 0.4815,
       "false_positive_rate_at_50": 0.0
     }
   ],
-  "generated_at": "2026-11-27T13:50:35.705498+00:00"
+  "generated_at": "2026-11-27T17:17:05.266793+00:00"
 }

@@ -187,3 +187,9 @@ def test_live_camera_challenge_without_head_turns_fails(client, demo_dir, scenar
     body = r.json()
     assert body["challenge"]["status"] == "failed" and body["challenge"]["validation_mode"] == "live_camera"
     assert body["decision"] in ("human_review", "reject")
+
+
+def test_root_landing_page(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "SENTINEL API" in r.text and 'href="/docs"' in r.text
+    assert client.head("/").status_code == 200

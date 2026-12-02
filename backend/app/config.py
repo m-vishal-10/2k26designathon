@@ -74,6 +74,7 @@ class Settings:
     reviewers: dict[str, Reviewer] = field(default_factory=dict)
     deepfake_model_path: str = ""
     log_level: str = "INFO"
+    frontend_url: str = ""
 
     def reviewer_by_token(self, token: str | None) -> Reviewer | None:
         if not token:
@@ -135,6 +136,7 @@ def get_settings() -> Settings:
         reviewers=_parse_reviewers(_env("SENTINEL_REVIEWERS", "")),
         deepfake_model_path=_env("SENTINEL_DEEPFAKE_MODEL", ""),
         log_level=_env("SENTINEL_LOG_LEVEL", "INFO"),
+        frontend_url=_env("SENTINEL_FRONTEND_URL", "").rstrip("/"),
     )
     if not settings.hash_salt:
         log.warning("SENTINEL_HASH_SALT not set; identifier hashes are unsalted (dev only)")
